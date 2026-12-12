@@ -7,3 +7,17 @@ import Relative.Amplification
 import Relative.Auxiliary
 import Relative.Applications
 import Relative.Structure
+import Relative.Arithmetic
+import Relative.Assembly
+import Relative.Central
+import Relative.Coarse
+import Relative.Coefficients
+import Relative.Comparison
+import Relative.Core
+import Relative.Diagonal
+import Relative.Localization
+import Relative.Product
+import Relative.Reduction
+import Relative.Split
+import Relative.Tail
+import Relative.Walsh

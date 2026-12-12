@@ -15,6 +15,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tex", type=Path, help="current local manuscript")
     args = ap.parse_args()
+    ledger = (ROOT / "REFERENCES.md").read_text()
     root = (ROOT / "Relative.lean").read_text()
     proof = (ROOT / "PROOF_STATUS.md").read_text()
     rows = [list(map(str.strip, row.strip("|").split("|")))
@@ -40,11 +41,20 @@ def main():
         check(len(row) == 5, f"Invalid inventory row: {row}")
         label, number, status, names, comment = row
         labels.append(label.strip(chr(96)))
-        check(status in {"Direct", "Conditional", "Partial", "Open"}, f"Unknown status: {status}")
+        check(status in {"Verified", "Verified modulo references", "Partially verified", "Unverified"}, f"Unknown status: {status}")
         statuses[status] = statuses.get(status, 0) + 1
         refs = set(re.findall(chr(96) + "([^" + chr(96) + "]+)" + chr(96), names))
-        check(bool(refs) == (status != "Open"), f"Coverage mismatch: {label}")
-        check(not (refs - declared), f"Missing Lean names in {label}: {refs-declared}")
+        check(bool(refs) == (status != "Unverified"), f"Coverage mismatch: {label}")
+        # The Lean environment audit checks fully qualified names separately.
+        absent = {n for n in refs if n not in declared and n.split(".")[-1] not in declared}
+        check(not absent, f"Missing Lean names in {label}: {absent}")
+        if status == "Verified modulo references":
+            links = re.findall(r"REFERENCES\.md#([a-z]+)", comment)
+            check(len(links) == 1, f"Missing reference record for {label}")
+            anchor = "## " + links[0].upper()
+            check(anchor in ledger.splitlines(), f"Missing ledger heading for {label}")
+            record = ledger.split("\n" + anchor + "\n", 1)[1].split("\n## ", 1)[0]
+            check(number in record and "https://" in record, f"Review references for {label}")
         check(bool(comment and number), f"Incomplete row for {label}")
     check(len(set(labels)) == len(labels), "Repeated label in register")
     if args.tex:
@@ -53,6 +63,8 @@ def main():
         extracted = re.findall(r"\\begin\{(theorem|proposition|lemma|remark|corollary)\}\s*\\label\{([^}]+)\}", tex)
         check([label for _,label in extracted] == labels, "LaTeX labels changed. Review PROOF_STATUS.md")
         check(hashlib.sha256(data).hexdigest() in proof, "Manuscript content changed. Review coverage before updating the recorded SHA-256.")
+        for (kind, label), row in zip(extracted, rows):
+            check(row[1].startswith(kind.title() + " "), f"Statement kind changed for {label}")
         print("Manuscript hash and all numbered labels match.")
     else:
         print("No local TeX supplied. Checking the declaration register only.")
