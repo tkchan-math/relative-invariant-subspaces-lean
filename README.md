@@ -2,9 +2,11 @@
 
 Private Lean 4 companion to Tsz-Kin Chan’s *A Negative Answer to the Relative Invariant Subspace Problem for Type II and III Factors*.
 
-**Research status.** Theorem 1.1 remains partial. The current target is to verify the original mathematical implications of the paper using established input results. Proposition 3.2 is proved directly. Lemmas 2.1, 3.3, 4.2, 4.3, 5.1 and Propositions 2.2, 3.4, 4.1, 6.1 have proofs in explicit models with documented outside inputs. The other five entries have component proofs only. See the [reference ledger](REFERENCES.md) for the exact distinction between a machine-checked implication and a manual identification of the input data.
+**Verification status.** The [statement inventory](PROOF_STATUS.md) covers all fifteen entries. Proposition 3.2 is proved directly. The other fourteen results are proved modulo the [reference ledger](REFERENCES.md). This includes the applications in Theorems 1.1 and 3.1. The external constructions and the identification of their hypotheses remain a human responsibility.
 
-Start with the [statement inventory](PROOF_STATUS.md). It includes each numbered result, its LaTeX label, the relevant declarations and the outstanding proof obligations. The manuscript itself stays outside the repository.
+Read [Article.lean](Relative/Article.lean) first. `article_main` takes `ReferenceData M` and yields `MainConclusion M`. It does not construct the data for every separable-predual factor in Lean. [The model table](REFERENCES.md#m) gives the substitutions for the four cases. Each input is stronger than a factor type label. A successful build alone cannot certify that these inputs hold in a proposed realization.
+
+Start with the [statement inventory](PROOF_STATUS.md). It includes each numbered result, its LaTeX label, the relevant declarations and the reference inputs. The manuscript itself stays outside the repository.
 
 ## Verify locally
 
@@ -15,7 +17,7 @@ lake exe cache get $(awk '$1 == "import" && $2 ~ /^Mathlib\./ {print $2}' Relati
 ./scripts/verify.sh
 ```
 
-The first command downloads public mathlib build data. The second checks module and declaration coverage, builds the Lean root with warnings treated as errors, then inspects transitive axiom dependencies. The allowed list consists of `propext`, `Classical.choice` and `Quot.sound`. Explicit mathematical assumptions remain visible in each declaration.
+The first command downloads public mathlib build data. The second checks module and declaration coverage, builds the Lean root with warnings treated as errors, then inspects transitive axiom dependencies and checks 28 intermediate results in the proof of `article_main`. The allowed list consists of `propext`, `Classical.choice` and `Quot.sound`. Explicit mathematical assumptions remain visible in each declaration.
 
 To bind verification to a local paper revision, set `git config --local relative.manuscript /absolute/path/to/RelativeInvariantSubspaces.tex`. The comparison checks the complete file hash and the ordered labels. It does not decide whether a proof faithfully translates the paper.
 
@@ -45,6 +47,11 @@ To bind verification to a local paper revision, set `git config --local relative
 | 4–5 | [Central](Relative/Central.lean), [Tail](Relative/Tail.lean), [Walsh](Relative/Walsh.lean) | Vanishing by minimum norm, tail commutants and exact sign moments |
 | 5 | [Diagonal](Relative/Diagonal.lean), [Selection](Relative/Selection.lean), [Core](Relative/Core.lean) | Infinite diagonal selection, ambient maximal abelianness and discrete crossed product arguments |
 | 4, 6 | [Product](Relative/Product.lean), [Realization](Relative/Realization.lean) | GNS convergence, nonseparability, finite-corner center and tensor support |
+| 2 | [Visits](Relative/Visits.lean), [Charges](Relative/Charges.lean), [Fourier](Relative/Fourier.lean) | Tail hits, stopping times, measurable weights and both L¹ limits |
+| 2 | [RotationModel](Relative/RotationModel.lean), [RotationLemma](Relative/RotationLemma.lean) | The standalone rotation lemma and its application to the fixed-projection estimate |
+| 3–5 | [Factors](Relative/Factors.lean), [Discrete](Relative/Discrete.lean) | Subfactor predicates, selection, core restriction and the III₀ argument |
+| 3–5 | [Proper](Relative/Proper.lean), [Binary](Relative/Binary.lean) | One injective star homomorphism, site selection and the generated algebra |
+| 1 | [Article](Relative/Article.lean) | The two routes, the reference inputs and the main conclusion |
 
 ## Maintain the private repository
 
@@ -56,8 +63,7 @@ To bind verification to a local paper revision, set `git config --local relative
 
 [GitHub Actions](.github/workflows/verify.yml) is manual. Run **Verify Lean** from the Actions tab when hosted runners are available. The job checks the repository ID and privacy, uses read-only repository contents permission and publishes no artifacts. The local check works independently of Actions.
 
-## Dependencies and next steps
+## External projects
 
 - The [earlier CAR formalization](https://github.com/tkchan-math/invariant-projections-lean/tree/2a25be875892f6ee4d0b4e5201d52d31d90256ea) treats a generating image in the smaller algebra. This project isolates the condition on all projections of the ambient algebra. The prototypes share the elementary polynomial argument. The earlier project is not a build dependency.
-- The [measurable rotation proof](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Analysis/IrrationalRotation/Rotation/CircleMeasurableObstruction.lean) uses the matching one-sided obstruction. Its operator, full parameter sequence and representation must still be connected to our estimates. It is not linked into the checked build.
-- The next two tasks are to instantiate the rotation estimates in the measurable model and to assemble the type III structural applications, especially the discrete decomposition for III₀. Then check the remaining applications of the two main criteria. Maintain the [reference ledger](REFERENCES.md) whenever a statement changes status.
+- The [measurable rotation proof](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Analysis/IrrationalRotation/Rotation/CircleMeasurableObstruction.lean) uses the matching one-sided obstruction. The parameter, weight, cocycle and obstruction substitutions are recorded in [R](REFERENCES.md#r). The external Lean development is separate from this build.
