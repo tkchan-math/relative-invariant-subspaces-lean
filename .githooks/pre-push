@@ -1,0 +1,15 @@
+#!/bin/sh
+# Git supplies remote name and URL when called as a pre-push hook.
+set -eu
+repo=tkchan-math/relative-invariant-subspaces-lean
+url=https://github.com/$repo.git
+fail() { printf '%s\n' "$1" >&2; exit 1; }
+[ "${1:-origin}" = origin ] || fail "Only the private origin is authorized."
+[ "${2:-$url}" = "$url" ] || fail "Unexpected push URL."
+[ "$(git remote get-url --push --all origin)" = "$url" ] || fail "Unexpected origin."
+[ "$(gh api --hostname github.com user --jq .login)" = tkchan-math ] || fail "Wrong account."
+test "$(gh api --hostname github.com "repos/$repo" --jq \
+  '[.id, .full_name, .private, .visibility, .fork, .permissions.push] | @tsv')" = \
+  "$(printf '1493502966\ttkchan-math/relative-invariant-subspaces-lean\ttrue\tprivate\tfalse\ttrue')" \
+  || fail "Cannot confirm the original private repository and push permission."
+echo 'Private origin verified.'
