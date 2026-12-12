@@ -8,7 +8,7 @@ open Lean Elab Command
 -- mathematical review of its statement, even if this audit succeeds.
 run_cmd do
   let env ← getEnv
-  let mut total := 0
+  let mut total : Nat := 0
   for (n, _) in env.constants.toList do
     if (`Relative).isPrefixOf n then
       let deps ← Lean.collectAxioms n
