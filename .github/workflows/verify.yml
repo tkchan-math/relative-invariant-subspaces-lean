@@ -1,7 +1,5 @@
 name: Verify Lean
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

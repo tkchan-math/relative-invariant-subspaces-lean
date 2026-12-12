@@ -1,3 +1,9 @@
 import Relative.Basic
 import Relative.Transfer
+import Relative.Endpoint
 import Relative.Finite
+import Relative.Rotation
+import Relative.Amplification
+import Relative.Auxiliary
+import Relative.Applications
+import Relative.Structure

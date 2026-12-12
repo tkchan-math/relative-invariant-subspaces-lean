@@ -13,3 +13,16 @@ test "$(gh api --hostname github.com "repos/$repo" --jq \
   "$(printf '1493502966\ttkchan-math/relative-invariant-subspaces-lean\ttrue\tprivate\tfalse\ttrue')" \
   || fail "Cannot confirm the original private repository and push permission."
 echo 'Private origin verified.'
+head=$(git rev-parse HEAD)
+while read -r local_ref local_oid remote_ref remote_oid; do
+  [ "$local_oid" = "$head" ] || fail "Push only the checked-out commit."
+  case "$remote_ref" in
+    refs/heads/*) ;;
+    *) fail "Only branches are supported by this proof check." ;;
+  esac
+done
+[ -z "$(git status --porcelain --untracked-files=all)" ] || fail "Commit or set aside local changes before verification."
+./scripts/verify.sh </dev/null
+[ "$(git rev-parse HEAD)" = "$head" ] || fail "HEAD changed during verification."
+[ -z "$(git status --porcelain --untracked-files=all)" ] || fail "Files changed during verification."
+echo "Verified $head."
