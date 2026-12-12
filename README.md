@@ -2,7 +2,7 @@
 
 Private Lean 4 companion to Tsz-Kin Chan’s *A Negative Answer to the Relative Invariant Subspace Problem for Type II and III Factors*.
 
-**Research status.** Theorem 1.1 remains partial. The current target is to verify the original mathematical implications of the paper using established input results. Proposition 3.2 is proved directly. Lemmas 2.1, 3.3, 4.2, 4.3 and Propositions 2.2, 3.4, 4.1, 6.1 have proofs in explicit models with documented outside inputs. The other six entries have component proofs only. See the [reference ledger](REFERENCES.md) for the exact distinction between a machine-checked implication and a manual identification of the input data.
+**Research status.** Theorem 1.1 remains partial. The current target is to verify the original mathematical implications of the paper using established input results. Proposition 3.2 is proved directly. Lemmas 2.1, 3.3, 4.2, 4.3, 5.1 and Propositions 2.2, 3.4, 4.1, 6.1 have proofs in explicit models with documented outside inputs. The other five entries have component proofs only. See the [reference ledger](REFERENCES.md) for the exact distinction between a machine-checked implication and a manual identification of the input data.
 
 Start with the [statement inventory](PROOF_STATUS.md). It includes each numbered result, its LaTeX label, the relevant declarations and the outstanding proof obligations. The manuscript itself stays outside the repository.
 
@@ -43,7 +43,7 @@ To bind verification to a local paper revision, set `git config --local relative
 | 3 | [Split](Relative/Split.lean), [Coefficients](Relative/Coefficients.lean), [Reduction](Relative/Reduction.lean) | Uniform polynomial construction, matrix slices, amplified lattice and generation |
 | 4 | [Cylinder](Relative/Cylinder.lean), [Sites](Relative/Sites.lean) | One sign sequence for all operators and one spatial automorphism for all selected sites |
 | 4–5 | [Central](Relative/Central.lean), [Tail](Relative/Tail.lean), [Walsh](Relative/Walsh.lean) | Vanishing by minimum norm, tail commutants and exact sign moments |
-| 5 | [Diagonal](Relative/Diagonal.lean), [Core](Relative/Core.lean) | Finite diagonal selection and discrete crossed product arguments |
+| 5 | [Diagonal](Relative/Diagonal.lean), [Selection](Relative/Selection.lean), [Core](Relative/Core.lean) | Infinite diagonal selection, ambient maximal abelianness and discrete crossed product arguments |
 | 4, 6 | [Product](Relative/Product.lean), [Realization](Relative/Realization.lean) | GNS convergence, nonseparability, finite-corner center and tensor support |
 
 ## Maintain the private repository
@@ -60,4 +60,4 @@ To bind verification to a local paper revision, set `git config --local relative
 
 - The [earlier CAR formalization](https://github.com/tkchan-math/invariant-projections-lean/tree/2a25be875892f6ee4d0b4e5201d52d31d90256ea) treats a generating image in the smaller algebra. This project isolates the condition on all projections of the ambient algebra. The prototypes share the elementary polynomial argument. The earlier project is not a build dependency.
 - The [measurable rotation proof](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/Analysis/IrrationalRotation/Rotation/CircleMeasurableObstruction.lean) uses the matching one-sided obstruction. Its operator, full parameter sequence and representation must still be connected to our estimates. It is not linked into the checked build.
-- The next two tasks are to instantiate the rotation estimates in the measurable model and to construct the infinite Cartan diagonal from the finite choices. Then assemble the structural applications. Maintain the [reference ledger](REFERENCES.md) whenever a statement changes status.
+- The next two tasks are to instantiate the rotation estimates in the measurable model and to assemble the type III structural applications, especially the discrete decomposition for III₀. Then check the remaining applications of the two main criteria. Maintain the [reference ledger](REFERENCES.md) whenever a statement changes status.
