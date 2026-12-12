@@ -2,7 +2,7 @@
 
 *A Negative Answer to the Relative Invariant Subspace Problem for Type II and III Factors*
 
-Source dated 12 December 2026. SHA-256 `0d096729538424b71b69c8901da6f0cb91536a02c2dc5d39aadb22165eca7963`
+Source dated 12 December 2026. SHA-256 `453cf5d166e74a182b10b893ab0fa000beac3be5dddf3c5ed910686698d441ab`
 
 **The register has one direct proof and fourteen proofs modulo the reference ledger.** Read the hypotheses of `article_main` and the two constructors of `ReferenceData` before using this count. The register covers fourteen numbered results and one remark at the level of their conclusions. It gives no sentence-by-sentence certification, independent construction of the reference models or unconditional Lean theorem from the classification of factors.
 
