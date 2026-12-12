@@ -22,7 +22,7 @@ theorem moving_tests {R : Type*} [NormedRing R] [StarRing R]
   exact ⟨h,fun g => (by norm_num : (1/4:ℝ) ≠ 0) (tendsto_nhds_unique h g)⟩
 
 variable {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-local instance : InnerProductSpace ℝ H := InnerProductSpace.complexToReal
+local instance selectionRealInner : InnerProductSpace ℝ H := InnerProductSpace.complexToReal
 
 /-- The full-block projection Q and the candidate diagonal projections q
 are in the same matrix bimodule. At a fixed starting site, the scalar
