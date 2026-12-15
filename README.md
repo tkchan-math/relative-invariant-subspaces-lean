@@ -1,6 +1,6 @@
 # Relative invariant subspaces
 
-Private Lean 4 companion to Tsz-Kin Chan’s *A Negative Answer to the Relative Invariant Subspace Problem for Type II and III Factors*.
+Lean 4 companion to Tsz-Kin Chan’s *A Negative Answer to the Relative Invariant Subspace Problem for Type II and III Factors* ([arXiv:2612.20029](https://arxiv.org/abs/2612.20029)).
 
 **Verification status.** The [statement inventory](PROOF_STATUS.md) covers all fifteen entries. Proposition 3.2 is proved directly. The other fourteen results are proved modulo the [reference ledger](REFERENCES.md). This includes the applications in Theorems 1.1 and 3.1. The external constructions and the identification of their hypotheses remain a human responsibility.
 
