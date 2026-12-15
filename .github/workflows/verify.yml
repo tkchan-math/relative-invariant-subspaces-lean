@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   check:
-    if: github.repository_id == '1493502966' && github.event.repository.private == true
+    if: github.repository_id == '1493502966' && github.event.repository.visibility == 'public'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:

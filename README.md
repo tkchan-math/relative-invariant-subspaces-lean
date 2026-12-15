@@ -53,15 +53,19 @@ To bind verification to a local paper revision, set `git config --local relative
 | 3–5 | [Proper](Relative/Proper.lean), [Binary](Relative/Binary.lean) | One injective star homomorphism, site selection and the generated algebra |
 | 1 | [Article](Relative/Article.lean) | The two routes, the reference inputs and the main conclusion |
 
-## Maintain the private repository
+## Verify on GitHub
 
-1. On a new clone, run `git config --local core.hooksPath .githooks` after reviewing the hook. Set the optional manuscript path above. The hook uses the authenticated GitHub CLI and the HTTPS origin of this particular private repository.
+Maintainers can open [Verify Lean](https://github.com/tkchan-math/relative-invariant-subspaces-lean/actions/workflows/verify.yml), select **Run workflow**, choose the branch and start the run. The [workflow](.github/workflows/verify.yml) runs only on manual request in the original public repository. It uses read-only access to repository contents and publishes no artifacts.
+
+Check that the `check` job completed successfully for the intended commit. The hosted runner verifies the Lean project and statement inventory. The optional manuscript hash and label check requires a local copy of the TeX file.
+
+## Maintain the repository
+
+1. For pushes to the original repository, review the [pre-push hook](.githooks/pre-push) and run `git config --local core.hooksPath .githooks` in each clone. The hook requires the HTTPS origin and GitHub CLI signed in as `tkchan-math`. Anyone can [verify locally](#verify-locally) without enabling the hook.
 2. Add declarations under the `Relative` namespace. Import each module in [Relative.lean](Relative.lean). Keep outside results as explicit hypotheses. Update the label register and review the hypotheses, operator, projection lattice and quantifier order.
 3. When the manuscript changes, compare the mathematical statements first. Update the recorded SHA-256 only after reviewing coverage. Run `./scripts/verify.sh`.
-4. Commit the intended source files. Push the current branch with a clean checkout. The pre-push hook checks the GitHub account, remote URL, repository ID, private visibility and permissions. It runs the verification again on the current checkout. Hooks are local to each clone.
-5. After a push, compare `git rev-parse HEAD` with the remote branch and confirm `gh repo view --json isPrivate,visibility`. Keep the project separate from the earlier public companion.
-
-[GitHub Actions](.github/workflows/verify.yml) is manual. Run **Verify Lean** from the Actions tab when hosted runners are available. The job checks the repository ID and privacy, uses read-only repository contents permission and publishes no artifacts. The local check works independently of Actions.
+4. Commit the intended files and push the checked-out branch from a clean working tree. The hook checks the GitHub account, remote URL, repository ID, public visibility, fork status and push permission before running verification.
+5. After a push, compare `git rev-parse HEAD` with the remote branch and confirm that `gh repo view --json visibility` reports `PUBLIC`.
 
 ## External projects
 
